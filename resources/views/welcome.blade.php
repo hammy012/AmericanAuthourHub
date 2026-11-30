@@ -154,56 +154,156 @@
                 </p>
             </div>
 
+            <style>
+                .writing-stages-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 26px;
+                    margin-bottom: 48px;
+                }
+                .writing-stage-card {
+                    background: #ffffff;
+                    border: 1px solid #e2e8f0;
+                    border-top: 4px solid #9F0B07;
+                    border-radius: 16px;
+                    padding: 28px 28px 26px;
+                    box-shadow: 0 10px 28px rgba(0, 21, 41, 0.05);
+                    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                }
+                .writing-stage-card:nth-child(even) {
+                    border-top-color: #002768;
+                }
+                .writing-stage-card:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 18px 40px rgba(0, 21, 41, 0.1);
+                }
+                .stage-card-head {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                }
+                .stage-icon-badge {
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 10px;
+                    background: rgba(159, 11, 7, 0.08);
+                    color: #9F0B07;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 17px;
+                    flex-shrink: 0;
+                }
+                .writing-stage-card:nth-child(even) .stage-icon-badge {
+                    background: rgba(0, 39, 104, 0.08);
+                    color: #002768;
+                }
+                .stage-step-tag {
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.8px;
+                    color: #64748b;
+                }
+                .writing-stage-card h5 {
+                    margin: 0;
+                    font-size: 17px;
+                    font-weight: 700;
+                    line-height: 1.35;
+                    color: #001529;
+                }
+                .writing-stage-card p {
+                    margin: 0;
+                    font-size: 14.5px;
+                    line-height: 1.7;
+                    color: #475569;
+                }
+                .writing-stage-card a {
+                    color: #9F0B07;
+                    font-weight: 600;
+                    text-decoration: none;
+                    border-bottom: 1px solid rgba(159, 11, 7, 0.3);
+                    transition: border-color 0.2s ease, color 0.2s ease;
+                }
+                .writing-stage-card a:hover {
+                    color: #002768;
+                    border-bottom-color: #002768;
+                }
+                @media (max-width: 767.98px) {
+                    .writing-stages-grid {
+                        grid-template-columns: 1fr;
+                        gap: 18px;
+                    }
+                    .writing-stage-card {
+                        padding: 22px 20px;
+                    }
+                }
+            </style>
+
             <!-- 4 Writing Stages Grid -->
-            <div class="row g-4 mb-5" data-aos="fade-up" data-aos-delay="50">
-                <div class="col-md-6">
-                    <div class="feature-box-card h-100">
-                        <h5 class="fw-bold text-dark mb-2">I have an idea and need help writing it.</h5>
-                        <p class="text-muted small mb-0" style="line-height: 1.7;">
-                            Bring your notes, recordings, or the story you keep telling people you’ll write someday. Our
-                            <a href="{{ url('/service/ghostwriting') }}" class="text-danger fw-semibold">book ghostwriting services</a>
-                            start with a conversation about what belongs in your book and who you’re writing it for. Planning a short digital guide? Explore
-                            <a href="{{ url('/service/e-book-writing') }}" class="text-danger fw-semibold">eBook writing</a>.
-                        </p>
+            <div class="writing-stages-grid" data-aos="fade-up" data-aos-delay="50">
+                <div class="writing-stage-card">
+                    <div class="stage-card-head">
+                        <div class="stage-icon-badge"><i class="fa-solid fa-lightbulb"></i></div>
+                        <span class="stage-step-tag">Stage 01 · Concept</span>
                     </div>
+                    <h5>I have an idea and need help writing it.</h5>
+                    <p>
+                        Bring your notes, recordings, or the story you keep telling people you’ll write someday. Our
+                        <a href="{{ url('/service/ghostwriting') }}">book ghostwriting services</a>
+                        start with a conversation about what belongs in your book and who you’re writing it for. Planning a short digital guide? Explore
+                        <a href="{{ url('/service/e-book-writing') }}">eBook writing</a>.
+                    </p>
                 </div>
-                <div class="col-md-6">
-                    <div class="feature-box-card h-100">
-                        <h5 class="fw-bold text-dark mb-2">I’ve written a draft and want another set of eyes.</h5>
-                        <p class="text-muted small mb-0" style="line-height: 1.7;">
-                            An editor can help you spot the chapter that starts too late or the argument that needs a better example. Explore
-                            <a href="{{ url('/service/book-editing') }}" class="text-danger fw-semibold">book editing</a>
-                            for work on the writing itself, or choose
-                            <a href="{{ url('/service/proofreading') }}" class="text-danger fw-semibold">proofreading</a>
-                            for a final check before release.
-                        </p>
+
+                <div class="writing-stage-card">
+                    <div class="stage-card-head">
+                        <div class="stage-icon-badge"><i class="fa-solid fa-pen-to-square"></i></div>
+                        <span class="stage-step-tag">Stage 02 · Revision</span>
                     </div>
+                    <h5>I’ve written a draft and want another set of eyes.</h5>
+                    <p>
+                        An editor can help you spot the chapter that starts too late or the argument that needs a better example. Explore
+                        <a href="{{ url('/service/book-editing') }}">book editing</a>
+                        for work on the writing itself, or choose
+                        <a href="{{ url('/service/proofreading') }}">proofreading</a>
+                        for a final check before release.
+                    </p>
                 </div>
-                <div class="col-md-6">
-                    <div class="feature-box-card h-100">
-                        <h5 class="fw-bold text-dark mb-2">My manuscript is ready. I want to publish.</h5>
-                        <p class="text-muted small mb-0" style="line-height: 1.7;">
-                            Give your book a <a href="{{ url('/service/book-cover') }}" class="text-danger fw-semibold">custom cover</a>, prepare the
-                            <a href="{{ url('/service/book-formatting') }}" class="text-danger fw-semibold">interior for print and eBook</a>,
-                            and get help setting up your
-                            <a href="{{ url('/service/publishing') }}" class="text-danger fw-semibold">retail listings</a>.
-                            If you need copies for an event, explore
-                            <a href="{{ url('/service/book-printing') }}" class="text-danger fw-semibold">book printing</a>.
-                        </p>
+
+                <div class="writing-stage-card">
+                    <div class="stage-card-head">
+                        <div class="stage-icon-badge"><i class="fa-solid fa-book-open"></i></div>
+                        <span class="stage-step-tag">Stage 03 · Production</span>
                     </div>
+                    <h5>My manuscript is ready. I want to publish.</h5>
+                    <p>
+                        Give your book a <a href="{{ url('/service/book-cover') }}">custom cover</a>, prepare the
+                        <a href="{{ url('/service/book-formatting') }}">interior for print and eBook</a>,
+                        and get help setting up your
+                        <a href="{{ url('/service/publishing') }}">retail listings</a>.
+                        If you need copies for an event, explore
+                        <a href="{{ url('/service/book-printing') }}">book printing</a>.
+                    </p>
                 </div>
-                <div class="col-md-6">
-                    <div class="feature-box-card h-100">
-                        <h5 class="fw-bold text-dark mb-2">My book is out. I want to reach more readers.</h5>
-                        <p class="text-muted small mb-0" style="line-height: 1.7;">
-                            Introduce your work through an
-                            <a href="{{ url('/service/author-website') }}" class="text-danger fw-semibold">author website</a>,
-                            a <a href="{{ url('/service/book-video-trailer') }}" class="text-danger fw-semibold">book trailer</a>,
-                            or a <a href="{{ url('/service/book-promotion') }}" class="text-danger fw-semibold">book promotion campaign</a>.
-                            An <a href="{{ url('/service/audio-book') }}" class="text-danger fw-semibold">audiobook edition</a>
-                            gives readers another way to spend time with your story.
-                        </p>
+
+                <div class="writing-stage-card">
+                    <div class="stage-card-head">
+                        <div class="stage-icon-badge"><i class="fa-solid fa-bullhorn"></i></div>
+                        <span class="stage-step-tag">Stage 04 · Launch &amp; Growth</span>
                     </div>
+                    <h5>My book is out. I want to reach more readers.</h5>
+                    <p>
+                        Introduce your work through an
+                        <a href="{{ url('/service/author-website') }}">author website</a>,
+                        a <a href="{{ url('/service/book-video-trailer') }}">book trailer</a>,
+                        or a <a href="{{ url('/service/book-promotion') }}">book promotion campaign</a>.
+                        An <a href="{{ url('/service/audio-book') }}">audiobook edition</a>
+                        gives readers another way to spend time with your story.
+                    </p>
                 </div>
             </div>
 

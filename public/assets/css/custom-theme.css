@@ -97,6 +97,7 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading) !important;
     color: var(--text-dark);
     font-weight: 700;
+    text-transform: uppercase;
 }
 
 /* Top Accent Line */
@@ -123,9 +124,11 @@ header.sticky-header {
 }
 
 .nav-link-item {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 15px !important;
-    font-weight: 700 !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.4px !important;
     color: #001529 !important; /* Premium Dark Navy */
     text-decoration: none !important;
     padding: 8px 14px !important;
