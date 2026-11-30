@@ -18,7 +18,7 @@
                     <span class="hero-subtitle text-uppercase d-inline-block mb-3 animate-hero animate-fade-down">
                         USA'S #1 BOOK WRITING & PUBLISHING AGENCY
                     </span>
-                    <h1 class="hero-title mb-3 animate-hero animate-fade-up delay-100" style="font-size: clamp(2rem, 3.3vw, 2.75rem) !important; line-height: 1.2 !important;">
+                    <h1 class="hero-title text-uppercase mb-3 animate-hero animate-fade-up delay-100" style="font-size: clamp(1.85rem, 3.1vw, 2.55rem) !important; line-height: 1.2 !important;">
                         Book writing and self-publishing services for <span class="text-brand-red">independent authors</span>
                     </h1>
                     <p class="hero-paragraph mb-3 animate-hero animate-fade-up delay-200" style="max-width: 560px;">
@@ -330,9 +330,6 @@
 
         </div>
     </section>
-
-    <!-- Featured Books Carousel -->
-    @include('layouts.creative')
 
     <!-- PRICING -->
     @include('layouts.pricing')

@@ -562,9 +562,6 @@
         });
     </script>
 
-    <!-- Meta Creatives Section -->
-    @include('layouts.creative')
-
     <!-- Author Testimonials -->
     @include('layouts.reviews')
 
