@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us | American Author Hub')
-@section('meta_description', 'Contact American Author Hub for a free consultation on ghostwriting, book editing, cover design, or self-publishing. Call +1 (346) 347-6046 or send us a message.')
+@section('title', 'Contact a Publishing Advisor | American Author Hub')
+@section('meta_description', 'Talk to American Author Hub about a manuscript, a book idea, or an upcoming release. Share your genre, word count, and the publishing help you need.')
 
 @section('content')
 
@@ -15,17 +15,17 @@
                         <i class="fa-solid fa-headset me-1 text-brand-red"></i> GET IN TOUCH
                     </span>
                     <h1 class="hero-title mb-3">
-                        We’re Here to Bring Your<br>
-                        <span class="gradient-text">Vision to Life</span>
+                        Talk to a publishing advisor <span class="gradient-text">about your book</span>
                     </h1>
-                    <p class="hero-paragraph mb-4" style="max-width: 540px;">
-                        Looking for expert writers to craft your story? Connect with us today.
-                        Share your project details, and our professional team will deliver exceptional
-                        writing that captures your ideas with creativity, precision, and excellence.
+                    <p class="hero-paragraph mb-3" style="max-width: 560px;">
+                        Tell us what you’re working on and what you’d like help deciding. If you have a manuscript, include its genre and approximate word count. If you have an idea, a sentence or two about the book you want to write is enough.
+                    </p>
+                    <p class="hero-paragraph mb-4" style="max-width: 560px;">
+                        Already published? Include your book link and tell us whether you’re exploring an audiobook, a new edition, or promotion. If a signing or launch is on the calendar, include the date.
                     </p>
                     <div class="d-flex flex-wrap align-items-center gap-3">
-                        <a href="#contact" class="btn-red-pill">
-                            <i class="fa-solid fa-comments me-1"></i> Start Conversation
+                        <a href="{{ route('chat') }}" class="btn-red-pill">
+                            <i class="fa-solid fa-comments me-1"></i> Start a book inquiry
                         </a>
                         <a href="tel:+13463476046" class="btn-brand-outline">
                             <i class="fa-solid fa-phone me-1"></i> Call Us Now

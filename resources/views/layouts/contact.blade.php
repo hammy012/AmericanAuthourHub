@@ -163,9 +163,9 @@
 
                         <!-- Message Field -->
                         <div class="form-group-custom">
-                            <label for="message">Message</label>
+                            <label for="message">What would you like help with?</label>
                             <div class="input-icon-wrapper">
-                                <textarea id="message" name="message" placeholder="Your Message" class="form-control"
+                                <textarea id="message" name="message" placeholder="For example, “I’ve finished a 52,000-word memoir and need help preparing a paperback.”" class="form-control"
                                     rows="4" required></textarea>
                                 <i class="fa-solid fa-pen textarea-icon"></i>
                             </div>
@@ -199,7 +199,7 @@
 
                         <!-- Submit Button -->
                         <button type="submit" class="btn-contact-submit">
-                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                            <i class="fa-solid fa-paper-plane"></i> Send my inquiry
                         </button>
 
                     </form>

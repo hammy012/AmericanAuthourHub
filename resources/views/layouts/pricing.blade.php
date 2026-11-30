@@ -15,10 +15,10 @@
                 <i class="fa-solid fa-tags me-1 text-warning"></i> BEST PUBLISHING RATES
             </span>
             <h2 class="fw-extrabold mt-2 mb-2">
-                Choose Your <span class="gradient-text">Publishing Plan</span>
+                Compare <span class="gradient-text">self-publishing packages</span>
             </h2>
             <p class="pricing-subtitle text-muted mx-auto mb-0">
-                Keep 100% of your rights and royalties. Flexible, transparent packages designed for success.
+                You retain ownership of your book. American Author Hub charges for the services you choose and takes no share of the royalties your retailers or distributors pay you.
             </p>
         </div>
 
@@ -34,7 +34,7 @@
                     <div class="plan-header-block mb-3">
                         <span class="plan-subtitle text-uppercase text-brand-red">Essential</span>
                         <h3 class="plan-title text-navy">{{ $basicPkg['name'] }}</h3>
-                        <p class="plan-desc text-muted mb-0">{{ $basicPkg['description'] }}
+                        <p class="plan-desc text-muted mb-0">For authors with a manuscript who need editing, proofreading, formatting, and help setting up their publishing account. Includes seven days of support.
                         </p>
                     </div>
 
@@ -86,8 +86,7 @@
                     <div class="plan-header-block mb-3">
                         <span class="plan-subtitle text-uppercase text-brand-red">Recommended</span>
                         <h3 class="plan-title text-navy">Standard Package</h3>
-                        <p class="plan-desc text-muted mb-0">Complete formatting, professional cover design & global
-                            distribution.</p>
+                        <p class="plan-desc text-muted mb-0">For authors preparing an eBook and paperback together. Includes front and back cover design, print and digital files, category and keyword selection, ISBN assistance if required, and 14 days of support.</p>
                     </div>
 
                     <div class="price-container mb-3">
@@ -151,8 +150,7 @@
                     <div class="plan-header-block mb-3">
                         <span class="plan-subtitle text-uppercase text-navy">VIP Suite</span>
                         <h3 class="plan-title text-navy">Premium Package</h3>
-                        <p class="plan-desc text-muted mb-0">Premium ghostwriting, illustrations, marketing & full
-                            suite.</p>
+                        <p class="plan-desc text-muted mb-0">For authors planning an illustrated release. Includes five illustrations, eBook and paperback setup, help with listing details and distribution, and 30 days of support. Ask your advisor to confirm the writing and promotional work included for your particular book.</p>
                     </div>
 
                     <div class="price-container mb-3">

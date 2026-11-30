@@ -4,56 +4,92 @@
     $serviceSlug = \Illuminate\Support\Str::slug($service->title ?? '');
     $serviceSeo = [
         'publishing' => [
-            'title' => 'Self-Publishing Services for Authors | American Author Hub',
-            'description' => 'Get help preparing your manuscript, setting up publishing accounts and submitting your book. Explore formats, publishing steps and package options.',
+            'title' => 'Self-Publishing Services & Packages | American Author Hub',
+            'description' => 'Compare publishing packages for your finished manuscript. Get help with book files, Amazon KDP setup, listing details, and eBook or paperback distribution.',
+            'h1' => 'Self-publishing services for your finished manuscript',
+            'cta_text' => 'Discuss my publishing package',
+            'secondary_text' => 'Explore book formatting',
+            'secondary_url' => url('/service/book-formatting'),
         ],
         'ghostwriting' => [
-            'title' => 'Professional Ghostwriting Services | American Author Hub',
-            'description' => 'Hire experienced ghostwriters to turn your story or expertise into a compelling, publication-ready fiction or non-fiction book with 100% ownership.',
+            'title' => 'Book Ghostwriting Services for Authors | American Author Hub',
+            'description' => 'Turn interviews, notes, or an outline into a book in your voice. Explore collaborative ghostwriting for memoirs, fiction, and nonfiction manuscripts.',
+            'h1' => 'Book ghostwriting that starts with your voice',
+            'cta_text' => 'Talk with us about my book idea',
         ],
         'book-editing' => [
             'title' => 'Professional Book Editing Services | American Author Hub',
-            'description' => 'Polish your manuscript with developmental, line, and copy editing from experienced book editors focused on clarity, flow, and structure.',
+            'description' => 'Get editorial help with chapter structure, pacing, clarity, and sentence flow. Discuss your fiction or nonfiction manuscript with American Author Hub.',
+            'h1' => 'Professional book editing for fiction and nonfiction',
+            'cta_text' => 'Discuss my manuscript',
         ],
         'book-cover' => [
-            'title' => 'Custom Book Cover Design Services | American Author Hub',
-            'description' => 'Stand out on Amazon and bookstores with custom eBook, paperback, and hardcover book cover designs tailored to your genre and target readers.',
+            'title' => 'Custom Book Cover Design for Authors | American Author Hub',
+            'description' => 'Commission a custom book cover for your genre. Plan the front cover, spine, back cover, and eBook artwork around your title and intended readers.',
+            'h1' => 'Custom book cover design for print and eBook',
+            'cta_text' => 'Discuss my cover design',
+            'secondary_text' => 'View our portfolio',
+            'secondary_url' => route('our-work'),
         ],
         'book-formatting' => [
-            'title' => 'Book Formatting & Interior Layout Services | American Author Hub',
-            'description' => 'Get print-ready and eBook interior formatting that meets Amazon KDP, IngramSpark, and Barnes & Noble publishing standards.',
+            'title' => 'Book Formatting for Print & eBooks | American Author Hub',
+            'description' => 'Prepare a readable paperback interior and a navigable eBook. Get help with trim size, chapter openings, margins, images, and your table of contents.',
+            'h1' => 'Book formatting for paperback and eBook editions',
+            'cta_text' => 'Discuss my book’s layout',
+            'secondary_text' => 'Explore print cover design',
+            'secondary_url' => url('/service/book-cover'),
         ],
         'book-promotion' => [
             'title' => 'Book Marketing & Promotion Services | American Author Hub',
-            'description' => 'Grow your readership and boost book sales with targeted book marketing campaigns, launch strategies, and author visibility solutions.',
+            'description' => 'Plan book promotion around your genre, readers, and release date. Explore author branding, book-page copy, social content, and publicity outreach.',
+            'h1' => 'Book marketing services built around your readers',
+            'cta_text' => 'Discuss my book marketing goals',
+            'secondary_text' => 'Explore author websites',
+            'secondary_url' => url('/service/author-website'),
         ],
         'audio-book' => [
-            'title' => 'Audiobook Production & Narration Services | American Author Hub',
-            'description' => 'Transform your book into a professionally narrated, ACX-ready audiobook to reach listeners on Audible, Apple Books, and global platforms.',
+            'title' => 'Audiobook Production & Publishing | American Author Hub',
+            'description' => 'Turn your published book into an audiobook. Discuss narration samples, pronunciation, chapter production, and distribution options for your audio edition.',
+            'h1' => 'Turn your published book into an audiobook',
+            'cta_text' => 'Get an audiobook quote',
         ],
         'e-book-writing' => [
-            'title' => 'eBook Writing & Publishing Services | American Author Hub',
-            'description' => 'Work with skilled eBook writers to research, write, and format engaging digital books designed to build authority and connect with readers.',
+            'title' => 'eBook Writing Services for Digital Guides | American Author Hub',
+            'description' => 'Turn your expertise, notes, or workshop material into a focused eBook. Get help planning the outline and writing chapters around your reader’s needs.',
+            'h1' => 'eBook writing for experts, educators, and first-time authors',
+            'cta_text' => 'Plan my eBook',
         ],
         'author-website' => [
-            'title' => 'Custom Author Website Design Services | American Author Hub',
-            'description' => 'Build your digital headquarters with a custom, mobile-friendly author website featuring your books, bio, reader lead capture, and store links.',
+            'title' => 'Author Website Design Services | American Author Hub',
+            'description' => 'Create an author website where readers can browse your books, find the next title in a series, learn about you, and choose where to buy.',
+            'h1' => 'Author website design for books, series, and the person behind them',
+            'cta_text' => 'Discuss my author website',
         ],
         'book-video-trailer' => [
-            'title' => 'Book Video Trailer Production Services | American Author Hub',
-            'description' => 'Promote your book with a cinematic video trailer crafted to capture reader attention across social media, YouTube, and book launch campaigns.',
+            'title' => 'Book Trailer Production for Authors | American Author Hub',
+            'description' => 'Introduce your book with a short video trailer. Shape a hook, visual direction, and closing invitation for a launch, author website, or social campaign.',
+            'h1' => 'Book trailers that give readers a reason to open the book',
+            'cta_text' => 'Discuss my book trailer',
         ],
         'proofreading' => [
-            'title' => 'Book Proofreading Services for Authors | American Author Hub',
-            'description' => 'Eliminate grammar, spelling, punctuation, and formatting errors before publication with thorough, professional manuscript proofreading.',
+            'title' => 'Book Proofreading for Final Manuscripts | American Author Hub',
+            'description' => 'Prepare your final manuscript for publication with a proofreading pass for spelling, punctuation, grammar, and consistency across chapters.',
+            'h1' => 'Book proofreading before publication',
+            'cta_text' => 'Ask about proofreading my book',
         ],
         'book-printing' => [
-            'title' => 'Custom Book Printing & Distribution Services | American Author Hub',
-            'description' => 'Print your paperback or hardcover book with crisp typography, quality paper stocks, custom trim sizes, and reliable fulfillment.',
+            'title' => 'Book Printing Services for Authors | American Author Hub',
+            'description' => 'Plan printed copies for a launch, signing, or author event. Discuss trim size, binding, quantity, cover files, and delivery needs before requesting a quote.',
+            'h1' => 'Book printing for author copies, launches, and events',
+            'cta_text' => 'Request a book printing quote',
         ],
     ];
     $seoTitle = $serviceSeo[$serviceSlug]['title'] ?? (($service->title ?? 'Professional Book Service') . ' Services | American Author Hub');
     $seoDesc = $serviceSeo[$serviceSlug]['description'] ?? \Illuminate\Support\Str::limit(strip_tags($service->short_desc ?: ($service->description ?? 'Transform your manuscript into a bestseller with our professional writing and publishing services.')), 155);
+    $serviceH1 = $serviceSeo[$serviceSlug]['h1'] ?? $service->title;
+    $primaryCtaText = $serviceSeo[$serviceSlug]['cta_text'] ?? 'Get Started Now';
+    $secondaryCtaText = $serviceSeo[$serviceSlug]['secondary_text'] ?? 'Explore Details';
+    $secondaryCtaUrl = $serviceSeo[$serviceSlug]['secondary_url'] ?? '#service-details';
 @endphp
 
 @section('title', $seoTitle)
@@ -70,8 +106,8 @@
             <span class="hero-subtitle text-uppercase d-inline-block mb-3">
                 <i class="fa-solid fa-feather-pointed me-1"></i> {{ $service->sub_title ?? 'PREMIUM AUTHOR SERVICES' }}
             </span>
-            <h1 class="hero-title mb-3" style="font-size: 2.8rem !important; line-height: 1.25 !important;">
-                {{ $service->title }}
+            <h1 class="hero-title mb-3" style="font-size: 2.6rem !important; line-height: 1.25 !important;">
+                {{ $serviceH1 }}
             </h1>
             <p class="hero-paragraph mb-4 mx-auto" style="max-width: 720px; font-size: 16px !important;">
                 @if(!empty($service->short_desc))
@@ -83,11 +119,11 @@
                 @endif
             </p>
             <div class="d-flex justify-content-center flex-wrap mb-4" style="gap: 15px !important;">
-                <a href="{{ route('home') }}#pricing" class="btn-red-pill" style="margin-right: 12px !important;">
-                    <i class="fa-solid fa-paper-plane me-1"></i> Get Started Now
+                <a href="{{ route('chat') }}" class="btn-red-pill" style="margin-right: 12px !important;">
+                    <i class="fa-solid fa-paper-plane me-1"></i> {{ $primaryCtaText }}
                 </a>
-                <a href="#service-details" class="btn-brand-outline">
-                    Explore Details <i class="fa-solid fa-chevron-down ms-1 small"></i>
+                <a href="{{ $secondaryCtaUrl }}" class="btn-brand-outline">
+                    {{ $secondaryCtaText }} <i class="fa-solid fa-chevron-right ms-1 small"></i>
                 </a>
             </div>
 

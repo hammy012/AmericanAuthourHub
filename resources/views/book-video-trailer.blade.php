@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'American Author Hub | Our Featured Work & Published Masterpieces')
+@section('title', 'Book Design & Publishing Portfolio | American Author Hub')
 
-@section('meta_title', 'Featured Published Books & Interactive 3D Portfolio | American Author Hub')
-@section('meta_description', 'Explore American Author Hub\'s published masterpieces. Experience our interactive 3D bookshelf with realistic turning pages, chapter excerpts, and bestseller highlights.')
+@section('meta_title', 'Book Design & Publishing Portfolio | American Author Hub')
+@section('meta_description', 'Browse American Author Hub’s featured publishing projects. Explore cover styles and find references for your own book design or publishing brief.')
 
 @section('content')
 
@@ -318,15 +318,15 @@
             <span class="portfolio-badge mb-3">
                 <i class="fa-solid fa-feather-pointed me-1"></i> INTERACTIVE 3D PORTFOLIO &amp; SHOWCASE
             </span>
-            <h1 class="hero-title mb-3" style="font-size: 2.9rem !important; line-height: 1.25 !important; font-weight: 800;">
-                Discover Our Featured <span class="text-brand-red" style="color: #880808 !important;">Published Masterpieces</span>
+            <h1 class="hero-title mb-3" style="font-size: 2.75rem !important; line-height: 1.25 !important; font-weight: 800;">
+                Our book design and <span class="text-brand-red" style="color: #880808 !important;">publishing portfolio</span>
             </h1>
             <p class="hero-paragraph mb-4 mx-auto" style="max-width: 720px; font-size: 16px !important; color: #475569;">
-                Step inside our published works. Click any book cover below to launch an <strong>interactive 3D reading experience</strong> with realistic turning pages, authentic excerpts, and full double-sided book spreads.
+                Browse the featured books below. As you look, notice what each cover tells you before you read the description. The scale of a title, the space around a portrait, or the choice of a single color can signal the kind of reading experience inside. If a project feels close to the direction you have in mind, tell us which one and what caught your eye. That gives us a starting point for discussing your own book.
             </p>
             <div class="d-flex justify-content-center flex-wrap" style="gap: 15px !important;">
-                <a href="{{ route('home') }}#pricing" class="btn-red-pill" style="margin-right: 12px !important;">
-                    <i class="fa-solid fa-paper-plane me-1"></i> Start Your Book Project
+                <a href="{{ route('chat') }}" class="btn-red-pill" style="margin-right: 12px !important;">
+                    <i class="fa-solid fa-paper-plane me-1"></i> Discuss a project like these
                 </a>
                 <a href="#interactive-bookshelf" class="btn-brand-outline">
                     Explore 3D Bookshelf <i class="fa-solid fa-chevron-down ms-1 small"></i>

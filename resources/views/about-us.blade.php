@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'About Us | American Author Hub')
-@section('meta_description', 'Learn about American Author Hub, our experienced ghostwriters, editors, and publishing specialists dedicated to helping authors write, publish, and market their books.')
+@section('title', 'About American Author Hub | Independent Publishing Support')
+@section('meta_description', 'Meet American Author Hub, an independent publishing services company helping authors make decisions about writing, editing, design, and publication.')
 
 @section('content')
 
@@ -15,20 +15,20 @@
                         <i class="fa-solid fa-users me-1 text-brand-red"></i> ABOUT AMERICAN AUTHOR HUB
                     </span>
                     <h1 class="display-5 fw-extrabold text-navy mb-3">
-                        Discover the Power of <span class="gradient-text">Exceptional Writing</span>
+                        About <span class="gradient-text">American Author Hub</span>
                     </h1>
                     <p class="about-hero-paragraph text-muted mb-4" style="max-width: 540px;">
-                        American Author Hub was founded to give writers and publishers a seamless, collaborative platform
-                        where creativity meets professionalism. Our mission is simple: to provide high-quality content
-                        creation
-                        services that connect authors with their readers and bring their ideas to life effortlessly.
+                        We work with independent authors at different points in the life of a book. Some arrive with interviews and family records. Others bring a finished novel and a list of questions about paperback files, cover design, and retailer accounts. Our first job is to understand what you already have.
+                    </p>
+                    <p class="about-hero-paragraph text-muted mb-4" style="max-width: 540px;">
+                        <strong>How we work with authors:</strong> We agree on the work your book needs and describe the deliverables in your proposal. During the project, you review the decisions that shape the finished book, from changes in wording to the design readers see on the cover. You retain ownership of your work and the royalties payable to you by your publishing platforms.
                     </p>
                     <div class="d-flex flex-wrap align-items-center gap-3">
-                        <a href="{{ route('home') }}#pricing" class="btn-red-pill">
-                            <i class="fa-solid fa-paper-plane me-1"></i> Start Your Project
+                        <a href="{{ route('our-work') }}" class="btn-red-pill">
+                            <i class="fa-solid fa-book-open me-1"></i> Browse our work
                         </a>
-                        <a href="#who-we-are" class="btn-brand-outline">
-                            Explore Who We Are <i class="fa-solid fa-chevron-down ms-1 small"></i>
+                        <a href="{{ route('chat') }}" class="btn-brand-outline">
+                            Speak with a publishing advisor <i class="fa-solid fa-chevron-right ms-1 small"></i>
                         </a>
                     </div>
                 </div>

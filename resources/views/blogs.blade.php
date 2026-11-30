@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Expert Book Writing & Publishing Insights | American Author Hub')
-@section('meta_title', 'Expert Book Writing & Publishing Insights | American Author Hub')
-@section('meta_description', 'Discover self-publishing guides, ghostwriting tips, book marketing strategies, and editing advice to turn your manuscript into a bestseller.')
+@section('title', 'Book Writing & Self-Publishing Guides | American Author Hub')
+@section('meta_title', 'Book Writing & Self-Publishing Guides | American Author Hub')
+@section('meta_description', 'Browse articles for independent authors on writing a manuscript, preparing a book for publication, and finding ways to introduce it to readers.')
 @section('meta_keywords', 'self publishing tips, book marketing guide, book editing tips, ghostwriting guide, publishing blogs')
 
 @section('content')
@@ -263,10 +263,10 @@
                     <i class="fa-solid fa-newspaper"></i> American Author Hub Blog
                 </span>
                 <h1 class="text-navy fw-extrabold display-5 mt-3 mb-3">
-                    Inspiration, Insights & <br><span class="gradient-text">Expert Publishing Tips</span>
+                    Writing and self-publishing <span class="gradient-text">guides for authors</span>
                 </h1>
                 <p class="text-muted fs-5 mb-4" style="max-width: 600px; line-height: 1.6;">
-                    Discover expert guides, publishing industry secrets, book marketing strategies, and ghostwriting tips crafted by USA's leading book coaches.
+                    Start with the question in front of you. If you’re revising a draft, look for guidance on writing and editing. If publication is close, focus on the decisions that affect the finished edition, from cover design to interior layout. Browse the articles below, or <a href="{{ route('chat') }}" class="text-danger fw-semibold">talk with an advisor</a> about a question specific to your book.
                 </p>
                 <div class="filter-tags-block">
                     <a href="javascript:;" class="filter-tag-pill active">All Topics</a>

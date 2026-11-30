@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'American Author Hub | Book Writing & Publishing Company')
-@section('meta_description', 'American Author Hub is a professional book writing, ghostwriting, editing, cover design, and self-publishing company helping authors turn ideas into bestsellers.')
+@section('title', 'Book Writing & Self-Publishing Services | American Author Hub')
+@section('meta_description', 'Get help writing, editing, designing, and publishing your book. Explore self-publishing packages from $349 or talk with an advisor about your manuscript.')
 
 @section('content')
 
@@ -18,63 +18,21 @@
                     <span class="hero-subtitle text-uppercase d-inline-block mb-3 animate-hero animate-fade-down">
                         USA'S #1 BOOK WRITING & PUBLISHING AGENCY
                     </span>
-                    <h1 class="hero-title mb-3 animate-hero animate-fade-up delay-100">
-                        Transform Your Ideas Into<br>
-                        <span class="text-brand-red">Captivating Bestsellers</span>
+                    <h1 class="hero-title mb-3 animate-hero animate-fade-up delay-100" style="font-size: clamp(2rem, 3.3vw, 2.75rem) !important; line-height: 1.2 !important;">
+                        Book writing and self-publishing services for <span class="text-brand-red">independent authors</span>
                     </h1>
-                    <p class="hero-paragraph mb-3 animate-hero animate-fade-up delay-200" style="max-width: 540px;">
-                        From ghostwriting and professional editing to cover design and global publishing — our expert team
-                        turns your story into a literary masterpiece.
+                    <p class="hero-paragraph mb-3 animate-hero animate-fade-up delay-200" style="max-width: 560px;">
+                        Have a story in your head, a draft on your desk, or a manuscript ready for print? American Author Hub helps you take the next step. Work with a ghostwriter to get your ideas on paper, an editor to strengthen your draft, or a publishing team to prepare your book for sale. You make the final decisions about the book that carries your name.
                     </p>
 
                     <!-- Buttons -->
                     <div class="d-flex flex-wrap align-items-center mb-3 animate-hero animate-fade-up delay-300">
-                        <a href="{{ route('home') }}#pricing" class="btn-red-pill" style="margin-right: 12px !important;">
-                            <i class="fa-solid fa-paper-plane me-1"></i> Start Your Project
+                        <a href="{{ route('chat') }}" class="btn-red-pill" style="margin-right: 12px !important;">
+                            <i class="fa-solid fa-paper-plane me-1"></i> Talk about my book
                         </a>
-                        <a href="#what-we-do" class="btn-brand-outline">
-                            Explore Services <i class="fa-solid fa-chevron-right ms-1 small"></i>
+                        <a href="{{ route('our-work') }}" class="btn-brand-outline">
+                            Browse our work <i class="fa-solid fa-chevron-right ms-1 small"></i>
                         </a>
-                    </div>
-
-                    <!-- Trust Stats Row -->
-                    <div class="hero-stats-row animate-hero animate-fade-up delay-400">
-                        <!-- Stat 1 -->
-                        <div class="stat-item">
-                            <div class="stat-icon-wrapper text-warning">
-                                <i class="fa-solid fa-star"></i>
-                            </div>
-                            <div>
-                                <div class="stat-value">4.9/5 Rating</div>
-                                <div class="stat-label">Based on Client Reviews</div>
-                            </div>
-                        </div>
-
-                        <div class="stat-divider"></div>
-
-                        <!-- Stat 2 -->
-                        <div class="stat-item">
-                            <div class="stat-icon-wrapper">
-                                <i class="fa-solid fa-book-open"></i>
-                            </div>
-                            <div>
-                                <div class="stat-value">10,000+</div>
-                                <div class="stat-label">Books Published</div>
-                            </div>
-                        </div>
-
-                        <div class="stat-divider"></div>
-
-                        <!-- Stat 3 -->
-                        <div class="stat-item">
-                            <div class="stat-icon-wrapper">
-                                <i class="fa-solid fa-globe"></i>
-                            </div>
-                            <div>
-                                <div class="stat-value text-brand-red">Global</div>
-                                <div class="stat-label">Publishing Network</div>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -187,18 +145,66 @@
 
             <!-- Centered Heading Content -->
             <div class="text-center mb-5" data-aos="fade-up">
-                <span class="text-uppercase text-danger fw-bold small tracking-wider">WHAT WE DO</span>
+                <span class="text-uppercase text-danger fw-bold small tracking-wider">WHERE ARE YOU IN THE WRITING PROCESS?</span>
                 <h2 class="display-6 fw-bold text-dark mt-2 mb-3">
-                    Complete Book Solutions <br>Under One Roof
+                    Where are you in the writing process?
                 </h2>
                 <p class="text-muted mx-auto" style="max-width: 800px; font-size: 16px; line-height: 1.6;">
-                    No matter what genre or concept you have in mind, our expert writers and editors bring your story to
-                    life with creativity, structure, and precision. From fiction to non-fiction, autobiography to
-                    business guides — we write, edit, design, and publish your book with complete professionalism.
+                    Whether you are starting from notes, revising a draft, preparing files for print, or promoting a published release, choose the stage that fits your book.
                 </p>
-                <a href="{{ route('contact-us') }}" class="btn-red-pill mt-2">
-                    Let’s Discuss Your Project <i class="fa-solid fa-chevron-right ms-1 small"></i>
-                </a>
+            </div>
+
+            <!-- 4 Writing Stages Grid -->
+            <div class="row g-4 mb-5" data-aos="fade-up" data-aos-delay="50">
+                <div class="col-md-6">
+                    <div class="feature-box-card h-100">
+                        <h5 class="fw-bold text-dark mb-2">I have an idea and need help writing it.</h5>
+                        <p class="text-muted small mb-0" style="line-height: 1.7;">
+                            Bring your notes, recordings, or the story you keep telling people you’ll write someday. Our
+                            <a href="{{ url('/service/ghostwriting') }}" class="text-danger fw-semibold">book ghostwriting services</a>
+                            start with a conversation about what belongs in your book and who you’re writing it for. Planning a short digital guide? Explore
+                            <a href="{{ url('/service/e-book-writing') }}" class="text-danger fw-semibold">eBook writing</a>.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-box-card h-100">
+                        <h5 class="fw-bold text-dark mb-2">I’ve written a draft and want another set of eyes.</h5>
+                        <p class="text-muted small mb-0" style="line-height: 1.7;">
+                            An editor can help you spot the chapter that starts too late or the argument that needs a better example. Explore
+                            <a href="{{ url('/service/book-editing') }}" class="text-danger fw-semibold">book editing</a>
+                            for work on the writing itself, or choose
+                            <a href="{{ url('/service/proofreading') }}" class="text-danger fw-semibold">proofreading</a>
+                            for a final check before release.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-box-card h-100">
+                        <h5 class="fw-bold text-dark mb-2">My manuscript is ready. I want to publish.</h5>
+                        <p class="text-muted small mb-0" style="line-height: 1.7;">
+                            Give your book a <a href="{{ url('/service/book-cover') }}" class="text-danger fw-semibold">custom cover</a>, prepare the
+                            <a href="{{ url('/service/book-formatting') }}" class="text-danger fw-semibold">interior for print and eBook</a>,
+                            and get help setting up your
+                            <a href="{{ url('/service/publishing') }}" class="text-danger fw-semibold">retail listings</a>.
+                            If you need copies for an event, explore
+                            <a href="{{ url('/service/book-printing') }}" class="text-danger fw-semibold">book printing</a>.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-box-card h-100">
+                        <h5 class="fw-bold text-dark mb-2">My book is out. I want to reach more readers.</h5>
+                        <p class="text-muted small mb-0" style="line-height: 1.7;">
+                            Introduce your work through an
+                            <a href="{{ url('/service/author-website') }}" class="text-danger fw-semibold">author website</a>,
+                            a <a href="{{ url('/service/book-video-trailer') }}" class="text-danger fw-semibold">book trailer</a>,
+                            or a <a href="{{ url('/service/book-promotion') }}" class="text-danger fw-semibold">book promotion campaign</a>.
+                            An <a href="{{ url('/service/audio-book') }}" class="text-danger fw-semibold">audiobook edition</a>
+                            gives readers another way to spend time with your story.
+                        </p>
+                    </div>
+                </div>
             </div>
 
             <!-- Dynamic Services Slick Slider -->

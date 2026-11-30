@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Frequently Asked Questions | American Author Hub')
-@section('meta_description', 'Find answers to common questions about American Author Hub’s ghostwriting, book editing, publishing timelines, 100% royalty ownership, and package pricing.')
+@section('title', 'Self-Publishing FAQs for Authors | American Author Hub')
+@section('meta_description', 'Find answers about publishing costs, book rights, editing, ghostwriting, and preparing your manuscript to work with American Author Hub.')
 
 @section('content')
 
@@ -261,7 +261,7 @@
                 <i class="fa-solid fa-circle-question"></i> FAQ Help Center
             </span>
             <h1 class="text-navy fw-extrabold display-5 mb-3">
-                Got Questions? We Have <span class="gradient-text">The Answers</span>
+                Frequently asked questions about <span class="gradient-text">publishing your book</span>
             </h1>
             <p class="text-muted fs-5 mx-auto mb-4" style="max-width: 650px; line-height: 1.6;">
                 Find quick answers to common queries about our ghostwriting process, editing standards, book formatting,
@@ -292,8 +292,8 @@
                             Can't find the answers you're looking for? Reach out to our customer support or click the
                             button below to schedule a call with our team.
                         </p>
-                        <a href="{{ route('contact-us') }}" class="btn-red-pill"><i
-                                class="fa-solid fa-paper-plane me-1"></i> Let's Discuss Your Project</a>
+                        <a href="{{ route('chat') }}" class="btn-red-pill"><i
+                                class="fa-solid fa-paper-plane me-1"></i> Ask a question about my book</a>
                     </div>
                 </div>
 
