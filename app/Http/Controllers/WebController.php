@@ -69,6 +69,10 @@ class WebController extends Controller
     {
         return view('contact-us');
     }
+    public function chat()
+    {
+        return view('chat');
+    }
     public function book_video_trailer()
     {
         return view('book-video-trailer');

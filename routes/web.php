@@ -33,11 +33,8 @@ Route::get('our-work', [WebController::class, 'book_video_trailer'])->name('our-
 Route::get('book-video-trailer', [WebController::class, 'book_video_trailer'])->name('book-video-trailer');
 Route::get('terms-conditions', [WebController::class, 'term_condition'])->name('terms-conditions');
 Route::get('terms-of-service', fn () => redirect()->route('terms-conditions', [], 301));
-Route::get('chat', function (\Illuminate\Http\Request $request) {
-    $target = route('contact-us');
-    $qs = $request->getQueryString();
-    return redirect()->to($qs ? $target . '?' . $qs : $target, 301);
-})->name('chat.redirect');
+Route::get('chat', [WebController::class, 'chat'])->name('chat');
+Route::post('chat', [ContactController::class, 'chatStore'])->name('chat.store');
 Route::get('privacy-policy', [WebController::class, 'privacy_policy'])->name('privacy-policy');
 Route::get('sitemap.xml', [WebController::class, 'sitemap'])->name('sitemap');
 

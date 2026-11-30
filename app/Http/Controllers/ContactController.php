@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\ChatLeadSubmitted;
 use App\Mail\ContactFormSubmitted;
 
 class ContactController extends Controller
@@ -132,6 +134,73 @@ class ContactController extends Controller
             'success' => true,
             'message' => $message,
             'contact' => $contact,
+        ], 200);
+    }
+
+    /**
+     * Handle /chat interactive publishing questionnaire submission.
+     */
+    public function chatStore(Request $request)
+    {
+        $data = $request->validate([
+            'book_stage' => 'required|string|max:255',
+            'book_type' => 'required|string|max:255',
+            'help_needed' => 'required|array|min:1',
+            'help_needed.*' => 'required|string|max:255',
+            'first_name' => 'required|string|max:100',
+            'last_name' => 'required|string|max:100',
+            'email' => 'required|email|max:255',
+            'phone' => 'required|string|max:30',
+        ]);
+
+        $ip = $request->ip();
+        $ua = $request->userAgent();
+        $geo = $this->lookupGeo($ip);
+
+        $fullName = trim($data['first_name'] . ' ' . $data['last_name']);
+        $helpList = array_values(array_unique($data['help_needed']));
+        $helpSummary = implode(', ', $helpList);
+
+        $formattedMessage = implode("\n", [
+            '1. Book Stage: ' . $data['book_stage'],
+            '2. Book Type: ' . $data['book_type'],
+            '3. Help Needed: ' . $helpSummary,
+        ]);
+
+        $contact = Contact::create([
+            'name' => $fullName,
+            'email' => $data['email'],
+            'phone' => $data['phone'],
+            'service' => \Illuminate\Support\Str::limit($helpSummary, 150),
+            'message' => $formattedMessage,
+            'policy_check' => true,
+            'terms_policy' => true,
+            'ip_address' => $ip,
+            'user_agent' => $ua,
+            'city' => $geo['city'] ?? null,
+            'region' => $geo['regionName'] ?? null,
+            'country' => $geo['country'] ?? null,
+            'country_code' => $geo['countryCode'] ?? null,
+            'timezone' => $geo['timezone'] ?? null,
+            'lat' => $geo['lat'] ?? null,
+            'lon' => $geo['lon'] ?? null,
+            'isp' => $geo['isp'] ?? null,
+        ]);
+
+        try {
+            Mail::to('info@americanauthorhub.com')->send(new ChatLeadSubmitted($contact, [
+                'book_stage' => $data['book_stage'],
+                'book_type' => $data['book_type'],
+                'help_needed' => $helpList,
+            ]));
+        } catch (\Exception $e) {
+            Log::error('Chat lead mail error: ' . $e->getMessage());
+        }
+
+        return response()->json([
+            'success' => true,
+            'headline' => 'Thank You! We’re Excited to Hear About Your Book',
+            'message' => 'Our publishing team will contact you to discuss your project, available services, and pricing.',
         ], 200);
     }
 
