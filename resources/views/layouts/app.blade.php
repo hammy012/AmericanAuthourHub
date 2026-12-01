@@ -48,25 +48,113 @@
     <meta name="geo.placename" content="United States">
     <meta name="language" content="English">
 
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "American Author Hub",
-          "url": "{{ $preferredOrigin }}/",
-          "logo": "{{ $logoUrl }}",
-          "sameAs": [
-            "https://www.facebook.com/profile.php?id=61583690636910",
-            "https://www.instagram.com/americanauthorhub/",
-            "https://www.youtube.com/@Americanauthorhub"
-          ],
-          "description": "Professional book writing, ghostwriting, editing, publishing and book marketing services in the USA.",
-          "areaServed": {
-            "@type": "Country",
-            "name": "United States"
-          }
+    @php
+        $schemaGraph = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => ['ProfessionalService', 'Organization'],
+                    '@id' => $preferredOrigin . '/#organization',
+                    'name' => 'American Author Hub',
+                    'url' => $preferredOrigin . '/',
+                    'logo' => $logoUrl,
+                    'email' => 'info@americanauthorhub.com',
+                    'telephone' => '+1-346-347-6046',
+                    'priceRange' => '$349 - $1,299+',
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => '15155 Richmond Ave',
+                        'addressLocality' => 'Houston',
+                        'addressRegion' => 'TX',
+                        'postalCode' => '77082',
+                        'addressCountry' => 'US',
+                    ],
+                    'sameAs' => [
+                        'https://www.facebook.com/profile.php?id=61583690636910',
+                        'https://www.instagram.com/americanauthorhub/',
+                        'https://www.youtube.com/@Americanauthorhub',
+                    ],
+                    'description' => 'Independent book writing, ghostwriting, editing, cover design, and self-publishing services. Authors retain full ownership and 100% of royalties.',
+                    'areaServed' => [
+                        '@type' => 'Country',
+                        'name' => 'United States',
+                    ],
+                    'hasOfferCatalog' => [
+                        '@type' => 'OfferCatalog',
+                        'name' => 'Self-Publishing Packages',
+                        'itemListElement' => [
+                            [
+                                '@type' => 'Offer',
+                                'name' => 'Basic Publishing Package',
+                                'price' => '349',
+                                'priceCurrency' => 'USD',
+                                'description' => 'Editing, proofreading, formatting, publishing account setup, and 7 days of support.',
+                                'url' => $preferredOrigin . '/#pricing',
+                            ],
+                            [
+                                '@type' => 'Offer',
+                                'name' => 'Standard Publishing Package',
+                                'price' => '450',
+                                'priceCurrency' => 'USD',
+                                'description' => 'eBook and paperback preparation, front and back cover design, print and digital files, category and keyword selection, ISBN assistance, and 14 days of support.',
+                                'url' => $preferredOrigin . '/#pricing',
+                            ],
+                            [
+                                '@type' => 'Offer',
+                                'name' => 'Premium Publishing Package',
+                                'price' => '1299',
+                                'priceCurrency' => 'USD',
+                                'description' => 'Illustrated release package with 5 illustrations, eBook and paperback setup, listing and distribution support, and 30 days of support.',
+                                'url' => $preferredOrigin . '/#pricing',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        if (request()->routeIs('home')) {
+            $schemaGraph['@graph'][] = [
+                '@type' => 'FAQPage',
+                '@id' => $preferredOrigin . '/#faq',
+                'mainEntity' => [
+                    [
+                        '@type' => 'Question',
+                        'name' => 'How much does it cost to publish with American Author Hub?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'The Basic publishing package starts at $349 for editing, proofreading, formatting, and account setup. The Standard package is $450 and adds cover design, print and digital files, and ISBN assistance. The Premium package is $1,299 and includes five illustrations plus 30 days of support.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Do authors keep 100% of their rights and royalties?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Yes. You retain full ownership of your book, manuscript, and copyright. American Author Hub charges only for the services you select and takes no percentage of the author royalties paid to you by Amazon KDP, IngramSpark, or other retailers.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Can I work with you if I only have a book idea?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Yes. A rough outline, voice notes, or a conversation can be the starting point for our book ghostwriting services. Your writer shapes an outline from your interviews and drafts chapters for your review in your voice.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Do I need book editing, proofreading, or both?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Book editing helps when you are still improving chapter structure, pacing, clarity, or sentence flow. Proofreading comes after revisions as a final pass for spelling, punctuation, grammar, and consistency before release.',
+                        ],
+                    ],
+                ],
+            ];
         }
-    </script>
+    @endphp
+    <script type="application/ld+json">{!! json_encode($schemaGraph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}</script>
 
     {{-- ✅ Favicon --}}
     <link rel="icon" type="image/png" href="{{ asset('assets/imgs/fav.png') }}">

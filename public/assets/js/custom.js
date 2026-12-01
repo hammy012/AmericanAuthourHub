@@ -362,11 +362,6 @@ $(document).ready(function () {
     ],
   });
 
-  $("img").each(function () {
-    // Set the alt attribute to a desired value. Example: 'Image description'
-    $(this).attr("alt", "Authors Time");
-  });
-
   var header = $("header");
   var sticky = header.offset().top;
 

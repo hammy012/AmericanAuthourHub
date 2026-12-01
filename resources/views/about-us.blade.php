@@ -147,7 +147,7 @@
                         </div>
                         <h3 class="stat-number text-navy fw-black mt-2 mb-1">10,000+</h3>
                         <strong class="d-block text-navy mb-1 text-sm">Books Published</strong>
-                        <p class="text-muted small-text mb-0">Successfully formatted, formatted & distributed.</p>
+                        <p class="text-muted small-text mb-0">Successfully edited, formatted &amp; distributed.</p>
                     </div>
                 </div>
                 <!-- Stat 3 -->
@@ -416,3 +416,5 @@
         }
     }
 </style>
+
+

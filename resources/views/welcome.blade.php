@@ -16,7 +16,7 @@
                 <!-- Left Content -->
                 <div class="col-lg-6">
                     <span class="hero-subtitle text-uppercase d-inline-block mb-3 animate-hero animate-fade-down">
-                        USA'S #1 BOOK WRITING & PUBLISHING AGENCY
+                        INDEPENDENT BOOK WRITING &amp; PUBLISHING SERVICES
                     </span>
                     <h1 class="hero-title text-uppercase mb-3 animate-hero animate-fade-up delay-100" style="font-size: clamp(1.85rem, 3.1vw, 2.55rem) !important; line-height: 1.2 !important;">
                         Book writing and self-publishing services for <span class="text-brand-red">independent authors</span>
@@ -307,35 +307,46 @@
                 </div>
             </div>
 
-            <!-- Dynamic Services Slick Slider -->
-            <div class="row" data-aos="fade-up" data-aos-delay="100">
-                <div class="col-12">
-                    <div class="what-we-slider">
-                        @foreach ($services as $service)
-                            <div class="px-2 pb-2">
-                                <div class="feature-box-card">
-                                    <div>
-                                        <div class="feature-icon-red">
-                                            @if ($service->icon_image)
-                                                <img src="{{ asset($service->icon_image) }}" alt="{{ $service->title }}">
-                                            @else
-                                                <i class="fa-solid fa-laptop-code"></i>
-                                            @endif
-                                        </div>
-                                        <h5 class="fw-bold text-dark mb-2">{{ $service->title }}</h5>
-                                        <p class="text-muted small mb-0">{{ $service->short_desc }}</p>
-                                    </div>
-                                    <div class="mt-3">
-                                        <a href="{{ route('service', \Illuminate\Support\Str::slug($service->title)) }}"
-                                            class="learn-more-link">
-                                            Learn More <i class="fa-solid fa-arrow-right small"></i>
-                                        </a>
-                                    </div>
-                                </div>
+            <!-- Services Grid (Single Semantic Render, Zero DOM Cloning) -->
+            <style>
+                .services-clean-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 24px;
+                }
+                @media (max-width: 991.98px) {
+                    .services-clean-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                }
+                @media (max-width: 575.98px) {
+                    .services-clean-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            </style>
+            <div class="services-clean-grid" data-aos="fade-up" data-aos-delay="100">
+                @foreach ($services as $service)
+                    <div class="feature-box-card h-100">
+                        <div>
+                            <div class="feature-icon-red">
+                                @if ($service->icon_image)
+                                    <img src="{{ asset($service->icon_image) }}" alt="{{ $service->title }} — American Author Hub">
+                                @else
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                @endif
                             </div>
-                        @endforeach
+                            <h5 class="fw-bold text-dark mb-2">{{ $service->title }}</h5>
+                            <p class="text-muted small mb-0">{{ $service->short_desc }}</p>
+                        </div>
+                        <div class="mt-3">
+                            <a href="{{ route('service', \Illuminate\Support\Str::slug($service->title)) }}"
+                                class="learn-more-link">
+                                Explore {{ $service->title }} Services <i class="fa-solid fa-arrow-right small"></i>
+                            </a>
+                        </div>
                     </div>
-                </div>
+                @endforeach
             </div>
 
         </div>
@@ -436,6 +447,54 @@
 
     <!-- Author Testimonials -->
     @include('layouts.reviews')
+
+    <!-- Homepage Q&A Block (SEO & GEO) -->
+    <section class="py-5 bg-light" id="home-faqs">
+        <div class="container py-lg-3">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="text-uppercase text-danger fw-bold small tracking-wider">FREQUENTLY ASKED QUESTIONS</span>
+                <h2 class="display-6 fw-bold text-dark mt-2 mb-3">Publishing Questions Answered</h2>
+                <p class="text-muted mx-auto" style="max-width: 680px;">
+                    Clear, direct answers about publishing costs, book rights, editing, and timelines.
+                </p>
+            </div>
+
+            <div class="writing-stages-grid" data-aos="fade-up" data-aos-delay="50">
+                <div class="writing-stage-card">
+                    <h3 class="h5 fw-bold text-dark mb-1">How much does it cost to publish with American Author Hub?</h3>
+                    <p>
+                        The Basic publishing package starts at $349 for editing, proofreading, formatting, and account setup. The Standard package is $450 and adds cover design, print and digital files, and ISBN assistance. The Premium package is $1,299 and includes five illustrations plus 30 days of support.
+                    </p>
+                </div>
+
+                <div class="writing-stage-card">
+                    <h3 class="h5 fw-bold text-dark mb-1">Do authors keep 100% of their rights and royalties?</h3>
+                    <p>
+                        Yes. You retain full ownership of your book, manuscript, and copyright. American Author Hub charges only for the services you select and takes no percentage of the author royalties paid to you by Amazon KDP, IngramSpark, or other retailers.
+                    </p>
+                </div>
+
+                <div class="writing-stage-card">
+                    <h3 class="h5 fw-bold text-dark mb-1">Can I work with you if I only have a book idea?</h3>
+                    <p>
+                        Yes. A rough outline, voice notes, or a conversation can be the starting point for our <a href="{{ url('/service/ghostwriting') }}">book ghostwriting services</a>. Your writer shapes an outline from your interviews and drafts chapters for your review in your voice.
+                    </p>
+                </div>
+
+                <div class="writing-stage-card">
+                    <h3 class="h5 fw-bold text-dark mb-1">Do I need book editing, proofreading, or both?</h3>
+                    <p>
+                        <a href="{{ url('/service/book-editing') }}">Book editing</a> helps when you are still improving chapter structure, pacing, clarity, or sentence flow. <a href="{{ url('/service/proofreading') }}">Proofreading</a> comes after revisions as a final pass for spelling, punctuation, grammar, and consistency before release.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-2">
+                <a href="{{ route('faqs') }}" class="btn-brand-outline me-2">View All FAQs</a>
+                <a href="{{ route('chat') }}" class="btn-red-pill">Ask About My Book</a>
+            </div>
+        </div>
+    </section>
 
     <!-- Call To Action Banner -->
     @include('layouts.cta')
