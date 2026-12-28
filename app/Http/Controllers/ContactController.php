@@ -205,6 +205,86 @@ class ContactController extends Controller
     }
 
     /**
+     * Handle /self-publishing two-step landing page lead form submission.
+     */
+    public function selfPublishingStore(Request $request)
+    {
+        $data = $request->validate([
+            'stage' => 'required|string|max:120',
+            'services' => 'required|array|min:1',
+            'services.*' => 'required|string|max:150',
+            'budget_readiness' => 'required|string|max:150',
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:255',
+            'phone' => 'required|string|max:30',
+            'genre' => 'nullable|string|max:150',
+            'privacy_consent' => 'required|accepted',
+        ], [
+            'stage.required' => 'Please select your current publishing stage.',
+            'services.required' => 'Please select at least one service you are interested in.',
+            'budget_readiness.required' => 'Please let us know about your investment readiness.',
+            'name.required' => 'Please enter your full name.',
+            'email.required' => 'Please enter a valid email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'phone.required' => 'Please enter your phone number.',
+            'privacy_consent.required' => 'Please agree to be contacted regarding your publishing plan.',
+            'privacy_consent.accepted' => 'Please agree to be contacted regarding your publishing plan.',
+        ]);
+
+        $ip = $request->ip();
+        $ua = $request->userAgent();
+        $geo = $this->lookupGeo($ip);
+
+        $servicesList = array_values(array_unique($data['services']));
+        $servicesSummary = implode(', ', $servicesList);
+        $genreValue = !empty($data['genre']) ? trim($data['genre']) : 'Not specified';
+
+        $formattedMessage = implode("\n", [
+            'Source: /self-publishing Landing Page',
+            '1. Publishing Stage: ' . $data['stage'],
+            '2. Services Interested In: ' . $servicesSummary,
+            '3. Budget Readiness: ' . $data['budget_readiness'],
+            '4. Book Genre / Topic: ' . $genreValue,
+        ]);
+
+        $contact = Contact::create([
+            'name' => trim($data['name']),
+            'email' => trim($data['email']),
+            'phone' => trim($data['phone']),
+            'service' => \Illuminate\Support\Str::limit($servicesSummary, 150),
+            'message' => $formattedMessage,
+            'policy_check' => true,
+            'terms_policy' => true,
+            'ip_address' => $ip,
+            'user_agent' => $ua,
+            'city' => $geo['city'] ?? null,
+            'region' => $geo['regionName'] ?? null,
+            'country' => $geo['country'] ?? null,
+            'country_code' => $geo['countryCode'] ?? null,
+            'timezone' => $geo['timezone'] ?? null,
+            'lat' => $geo['lat'] ?? null,
+            'lon' => $geo['lon'] ?? null,
+            'isp' => $geo['isp'] ?? null,
+        ]);
+
+        try {
+            Mail::to('info@americanauthorhub.com')->send(new ChatLeadSubmitted($contact, [
+                'book_stage' => $data['stage'],
+                'book_type' => $genreValue . ' | Budget: ' . $data['budget_readiness'],
+                'help_needed' => $servicesList,
+            ]));
+        } catch (\Exception $e) {
+            Log::error('Self-publishing lead mail error: ' . $e->getMessage());
+        }
+
+        return response()->json([
+            'success' => true,
+            'headline' => 'Your Personalized Publishing Plan Request Is Received!',
+            'message' => 'Thank you, ' . trim($data['name']) . '. A dedicated publishing specialist will review your goals and reach out with recommended services and a customized quotation.',
+        ], 200);
+    }
+
+    /**
      * Helper: geo lookup using ip-api.com (move to service if you like)
      */
     protected function lookupGeo($ip)

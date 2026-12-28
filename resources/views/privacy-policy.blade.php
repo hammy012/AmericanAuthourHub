@@ -230,7 +230,7 @@
                                     <strong>Last Updated:</strong> October 8, 2026
                                 </p>
                                 <p>
-                                    <strong>American Author Hub</strong> values your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, store, disclose, and safeguard your information when you visit our website, americanauthorhub.com, or use our publishing and author services.
+                                    <strong>American Author Hub</strong>, a trade name and DBA of <strong>Digital Core Services LLC</strong>, values your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, store, disclose, and safeguard your information when you visit our website, americanauthorhub.com, or use our publishing and author services.
                                 </p>
                                 <p class="mb-0">
                                     By using our website or submitting information to us, you acknowledge the practices described in this Privacy Policy.

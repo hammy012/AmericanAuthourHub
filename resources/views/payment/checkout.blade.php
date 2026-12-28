@@ -110,7 +110,7 @@
                         <div class="payment-security-disclaimer d-flex align-items-center mb-4 p-3 rounded-3">
                             <i class="fa-solid fa-shield-halved text-success me-3 fs-4"></i>
                             <span class="small text-muted">
-                                Your payment is encrypted using SSL technology. Card data is sent directly to Stripe secure servers and is never saved on our database.
+                                Payments are securely processed by Digital Core Services LLC via Stripe. Your payment is encrypted using SSL technology, and card data is sent directly to Stripe's secure servers and is never saved on our database.
                             </span>
                         </div>
 
@@ -119,6 +119,14 @@
                             <span id="btn-spinner" class="spinner-border spinner-border-sm me-2" role="status" style="display: none;"></span>
                             <span id="btn-text">Pay ${{ number_format($package['price'], 2) }} Securely</span>
                         </button>
+
+                        <p class="text-muted text-center mt-3 mb-0" style="font-size: 12px; line-height: 1.5;">
+                            By clicking "Pay ${{ number_format($package['price'], 2) }} Securely", you agree to our
+                            <a href="{{ route('terms-conditions') }}" target="_blank" rel="noopener" class="text-decoration-underline text-navy fw-semibold">Terms &amp; Conditions</a>
+                            and
+                            <a href="{{ route('privacy-policy') }}" target="_blank" rel="noopener" class="text-decoration-underline text-navy fw-semibold">Privacy Policy</a>.
+                            American Author Hub is a brand of Digital Core Services LLC.
+                        </p>
 
                     </form>
                 </div>

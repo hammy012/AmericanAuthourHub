@@ -35,6 +35,9 @@ Route::get('terms-conditions', [WebController::class, 'term_condition'])->name('
 Route::get('terms-of-service', fn () => redirect()->route('terms-conditions', [], 301));
 Route::get('chat', [WebController::class, 'chat'])->name('chat');
 Route::post('chat', [ContactController::class, 'chatStore'])->name('chat.store');
+Route::get('self-publishing', [WebController::class, 'selfPublishing'])->name('self-publishing');
+Route::get('self-publishing/book-templates', [WebController::class, 'bookTemplates'])->name('self-publishing.book-templates');
+Route::post('self-publishing', [ContactController::class, 'selfPublishingStore'])->name('self-publishing.store');
 Route::get('privacy-policy', [WebController::class, 'privacy_policy'])->name('privacy-policy');
 Route::get('sitemap.xml', [WebController::class, 'sitemap'])->name('sitemap');
 

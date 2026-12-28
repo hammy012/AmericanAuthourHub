@@ -75,7 +75,7 @@
                         <div class="contact-privacy-content">
                             <h5 class="contact-privacy-title">Your Privacy Matters</h5>
                             <p class="contact-privacy-text">
-                                We respect your privacy. Your information is safe with us and will never be shared.
+                                American Author Hub is a brand operated by Digital Core Services LLC. All orders, billing, and refunds are processed under Digital Core Services LLC.
                             </p>
                         </div>
                     </div>

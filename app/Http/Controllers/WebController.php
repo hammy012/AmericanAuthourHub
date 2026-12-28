@@ -73,6 +73,28 @@ class WebController extends Controller
     {
         return view('chat');
     }
+    public function selfPublishing(Request $request)
+    {
+        $rawStage = strtolower(trim((string) $request->query('stage', $request->query('campaign', ''))));
+        $stageMap = [
+            'writing' => 'writing',
+            'aspiring' => 'writing',
+            'ready' => 'ready',
+            'manuscript-ready' => 'ready',
+            'published' => 'published',
+            'already-published' => 'published',
+        ];
+        $activeStage = $stageMap[$rawStage] ?? '';
+
+        return view('self-publishing', compact('activeStage'));
+    }
+    public function bookTemplates()
+    {
+        return response()
+            ->view('components.book-templates')
+            ->header('Content-Type', 'text/html; charset=UTF-8')
+            ->header('Cache-Control', 'public, max-age=86400');
+    }
     public function book_video_trailer()
     {
         return view('book-video-trailer');

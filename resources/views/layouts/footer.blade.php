@@ -142,7 +142,7 @@
 
             <!-- Right Side: Copyright -->
             <div class="col-md-6 text-center text-md-end" style="color: #94a3b8;">
-                <span>© 2026 American Author Hub. All Rights Reserved.</span>
+                <span>© 2026 American Author Hub. Operated by Digital Core Services LLC.</span>
             </div>
 
         </div>
