@@ -692,22 +692,25 @@
             gap: 12px;
         }
 
+        .trust-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            font-family: var(--font-heading);
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
         @media (min-width: 768px) {
             .trust-grid {
                 grid-template-columns: repeat(3, 1fr);
                 gap: 20px;
             }
-        }
-
-        .trust-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-family: var(--font-heading);
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--text-dark);
+            .trust-item {
+                justify-content: center;
+            }
         }
 
         .trust-item i {
@@ -810,8 +813,9 @@
         /* Mobile static cover fallback */
         .books-mobile {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px;
+            align-items: start;
         }
 
         .books-mobile .m-book:last-child:nth-child(odd) {
@@ -829,15 +833,25 @@
             text-align: center;
             cursor: pointer;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+            min-width: 0;
+        }
+
+        .m-book-cover {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            border-radius: 4px 10px 10px 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            box-shadow: -4px 8px 16px rgba(0, 0, 0, 0.18);
+            background: #0f172a;
         }
 
         .m-book img {
             width: 100%;
+            height: 100%;
             aspect-ratio: 2 / 3;
             object-fit: cover;
-            border-radius: 4px 10px 10px 4px;
-            margin-bottom: 8px;
-            box-shadow: -4px 8px 16px rgba(0, 0, 0, 0.18);
+            display: block;
         }
 
         .m-book h3 {
@@ -1665,6 +1679,223 @@
             .mobile-sticky-cta { display: none; }
         }
 
+        /* ========== Lead Form Scrollable Modal ========== */
+        .lead-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            background: rgba(0, 15, 35, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lead-modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lead-modal-dialog {
+            width: 100%;
+            max-width: 600px;
+            max-height: calc(100vh - 28px);
+            max-height: calc(100dvh - 28px);
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 30px 70px rgba(0, 15, 35, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(24px) scale(0.97);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lead-modal-overlay.open .lead-modal-dialog {
+            transform: translateY(0) scale(1);
+        }
+
+        .lead-modal-header {
+            position: relative;
+            padding: 18px 22px 16px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .lead-modal-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.02rem, 2.5vw, 1.22rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--brand-navy);
+            line-height: 1.25;
+            margin: 0 0 3px;
+        }
+
+        .lead-modal-sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .lead-modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--text-dark);
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .lead-modal-close:hover {
+            background: var(--brand-red);
+            border-color: var(--brand-red);
+            color: #ffffff;
+        }
+
+        .lead-modal-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 25%;
+            background: linear-gradient(90deg, var(--brand-navy), var(--brand-red));
+            transition: width 0.35s ease;
+        }
+
+        .lead-modal-body {
+            position: relative;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 20px 22px 26px;
+            scroll-behavior: smooth;
+            flex: 1;
+        }
+
+        .q-block {
+            padding: 18px 16px;
+            border: 1.5px solid #edf2f7;
+            border-radius: 14px;
+            background: #fcfdff;
+            margin-bottom: 16px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            scroll-margin-top: 14px;
+        }
+
+        .q-block.q-active {
+            border-color: rgba(159, 11, 7, 0.45);
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(159, 11, 7, 0.08);
+        }
+
+        .q-block.q-done {
+            border-color: rgba(5, 150, 105, 0.35);
+            background: #ffffff;
+        }
+
+        .q-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .q-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--brand-navy);
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.25s ease;
+        }
+
+        .q-block.q-done .q-badge {
+            background: #059669;
+        }
+
+        .q-block .field-label {
+            margin: 0;
+        }
+
+        .q-next-hint {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-q-next {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 21, 41, 0.07);
+            color: var(--brand-navy);
+            border: 1px solid rgba(0, 21, 41, 0.14);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-family: var(--font-heading);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-q-next:hover {
+            background: var(--brand-navy);
+            color: #ffffff;
+        }
+
+        .plan-callout-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 26px;
+            box-shadow: 0 20px 50px rgba(0, 21, 41, 0.07);
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .plan-callout-card {
+                padding: 40px 36px;
+            }
+        }
+
+        .plan-callout-card h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .plan-callout-card p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            margin: 0 auto 22px;
+            max-width: 380px;
+        }
+
         /* ========== Fullscreen 3D Book Reader Modal ========== */
         .reader-modal-overlay {
             position: fixed;
@@ -1902,7 +2133,9 @@
                 <div class="books-mobile">
                     @foreach($books as $idx => $book)
                         <article class="m-book reveal zoom-in js-open-book" data-delay="{{ $idx * 90 }}" data-book-key="{{ $book['key'] }}" data-book-title="{{ $book['modal_title'] }}">
-                            <img src="{{ $book['cover'] }}" alt="{{ $book['title'] }} by {{ $book['author'] }}" loading="lazy" width="270" height="405">
+                            <div class="m-book-cover">
+                                <img src="{{ $book['cover'] }}" alt="{{ $book['title'] }} by {{ $book['author'] }}" loading="lazy">
+                            </div>
                             <h3>{{ $book['title'] }}</h3>
                             <p>{{ $book['author'] }}</p>
                         </article>
@@ -2034,7 +2267,7 @@
             </div>
         </section>
 
-        <!-- 07. TWO-STEP LEAD FORM -->
+        <!-- 07. PERSONALIZED PUBLISHING PLAN CTA SECTION (Opens Scrollable Modal) -->
         <section class="section-pad form-section" id="publishing-plan-form">
             <div class="container">
                 <div class="form-layout">
@@ -2042,7 +2275,7 @@
                         <span class="eyebrow">Get Started</span>
                         <h2 class="section-title">Get Your <span class="text-red">Personalized</span> Publishing Plan</h2>
                         <p style="color:var(--text-muted); font-size:15px; margin:0;">
-                            Tell us about your book so we can recommend the right services.
+                            Answer 4 quick questions so we can recommend the right services and send a customized quotation.
                         </p>
 
                         <div class="includes-box">
@@ -2064,114 +2297,16 @@
                         </div>
                     </div>
 
-                    <div class="lead-card reveal from-right" data-delay="140">
-                        <div class="stepper">
-                            <span class="step-pill active" id="pillStep1"><span class="step-dot">1</span> About your book</span>
-                            <span class="step-pill" id="pillStep2"><span class="step-dot">2</span> Your goals</span>
-                        </div>
-                        <div class="form-bar"><div class="form-bar-fill" id="formBarFill"></div></div>
-
-                        <div class="form-error" id="formError" role="alert"></div>
-
-                        <form id="publishingPlanForm" novalidate>
-                            @csrf
-
-                            <!-- STEP 1 -->
-                            <div class="form-step active" id="formStep1">
-                                <div class="field-group">
-                                    <label class="field-label">What stage are you currently at?</label>
-                                    <div class="option-list" id="stageOptions">
-                                        @foreach(['Currently writing my book', 'My manuscript is complete', 'My book is already published'] as $opt)
-                                            @php $pre = ($hero['stage_value'] === $opt); @endphp
-                                            <label class="option-tile {{ $pre ? 'selected' : '' }}">
-                                                <input type="radio" name="stage" value="{{ $opt }}" {{ $pre ? 'checked' : '' }}>
-                                                <span class="opt-check"><i class="fa-solid fa-check"></i></span>
-                                                <span>{{ $opt }}</span>
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                                <div class="field-group">
-                                    <label class="field-label">What services are you interested in?</label>
-                                    <div class="option-list">
-                                        @foreach([
-                                            'Book publishing',
-                                            'Book marketing',
-                                            'Social media management',
-                                            'Complete publishing and marketing package',
-                                            'I need professional guidance',
-                                        ] as $svc)
-                                            <label class="option-tile is-check">
-                                                <input type="checkbox" name="services[]" value="{{ $svc }}">
-                                                <span class="opt-check"><i class="fa-solid fa-check"></i></span>
-                                                <span>{{ $svc }}</span>
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                                <button type="button" class="btn-red" style="width:100%;" id="btnNextStep">
-                                    Continue <i class="fa-solid fa-arrow-right"></i>
-                                </button>
-                            </div>
-
-                            <!-- STEP 2 -->
-                            <div class="form-step" id="formStep2">
-                                <div class="field-group">
-                                    <label class="field-label">Are you ready to invest in professional publishing or marketing services?</label>
-                                    <div class="option-list">
-                                        @foreach([
-                                            'Yes, I have an allocated budget',
-                                            'Yes, depending on the quotation',
-                                            'I haven’t decided on my budget',
-                                        ] as $b)
-                                            <label class="option-tile">
-                                                <input type="radio" name="budget_readiness" value="{{ $b }}">
-                                                <span class="opt-check"><i class="fa-solid fa-check"></i></span>
-                                                <span>{{ $b }}</span>
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                                <div class="field-group">
-                                    <label class="field-label">Contact details</label>
-                                    <div class="input-grid">
-                                        <div class="input-full">
-                                            <input type="text" name="name" class="form-input" placeholder="Full name *" required autocomplete="name">
-                                        </div>
-                                        <div>
-                                            <input type="email" name="email" class="form-input" placeholder="Email address *" required autocomplete="email">
-                                        </div>
-                                        <div>
-                                            <input type="tel" name="phone" class="form-input" placeholder="Phone number *" required autocomplete="tel">
-                                        </div>
-                                        <div class="input-full">
-                                            <input type="text" name="genre" class="form-input" placeholder="Book genre or topic (optional)">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <label class="consent-row">
-                                    <input type="checkbox" name="privacy_consent" value="1" required>
-                                    <span>Your information will be used to contact you about your publishing requirements. Please review our <a href="{{ route('privacy-policy') }}" target="_blank" rel="noopener">Privacy Policy</a>.</span>
-                                </label>
-
-                                <div class="form-actions">
-                                    <button type="button" class="btn-back" id="btnPrevStep"><i class="fa-solid fa-arrow-left"></i></button>
-                                    <button type="submit" class="btn-red" style="flex:1;" id="btnSubmitForm">
-                                        Get My Personalized Publishing Plan
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-
-                        <div class="form-success" id="formSuccess">
-                            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
-                            <h3 id="successHeadline" style="margin-bottom:8px;">Request Received!</h3>
-                            <p id="successMessage" style="color:var(--text-muted); margin:0; font-size:14.5px;"></p>
-                        </div>
+                    <div class="plan-callout-card reveal from-right" data-delay="140">
+                        <span class="eyebrow">Takes Less Than 60 Seconds</span>
+                        <h3>Ready to Publish Your Book?</h3>
+                        <p>Tell us about your manuscript stage, goals, and preferred services to receive your tailored publishing plan.</p>
+                        <button type="button" class="btn-red js-open-lead-modal" style="width:100%; max-width:360px;">
+                            <i class="fa-solid fa-paper-plane"></i> Get My Personalized Publishing Plan
+                        </button>
+                        <p style="margin:14px auto 0; font-size:12px; color:var(--text-muted);">
+                            <i class="fa-solid fa-lock" style="color:var(--brand-navy);"></i> No obligation. Customized quotation based on your book.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -2239,6 +2374,135 @@
         <a href="#publishing-plan-form" class="btn-red js-scroll-cta">
             <i class="fa-solid fa-paper-plane"></i> Get My Personalized Publishing Plan
         </a>
+    </div>
+
+    <!-- Scrollable Auto-Advance Lead Form Modal -->
+    <div id="leadModal" class="lead-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+        <div class="lead-modal-dialog">
+            <div class="lead-modal-header">
+                <div>
+                    <h2 class="lead-modal-title" id="leadModalTitle">Get Your <span class="text-red">Personalized</span> Plan</h2>
+                    <p class="lead-modal-sub">Select your answers — we’ll guide you step by step.</p>
+                </div>
+                <button type="button" class="lead-modal-close" id="closeLeadModalBtn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="lead-modal-progress" id="leadModalProgress"></div>
+            </div>
+
+            <div class="lead-modal-body" id="leadModalBody">
+                <div class="form-error" id="formError" role="alert"></div>
+
+                <form id="publishingPlanForm" novalidate>
+                    @csrf
+
+                    <!-- Q1: Stage -->
+                    <div class="q-block q-active" id="qBlock1">
+                        <div class="q-head">
+                            <span class="q-badge">1</span>
+                            <label class="field-label">What stage are you currently at?</label>
+                        </div>
+                        <div class="option-list" id="stageOptions">
+                            @foreach(['Currently writing my book', 'My manuscript is complete', 'My book is already published'] as $opt)
+                                @php $pre = ($hero['stage_value'] === $opt); @endphp
+                                <label class="option-tile {{ $pre ? 'selected' : '' }}">
+                                    <input type="radio" name="stage" value="{{ $opt }}" {{ $pre ? 'checked' : '' }} data-next-q="qBlock2">
+                                    <span class="opt-check"><i class="fa-solid fa-check"></i></span>
+                                    <span>{{ $opt }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <!-- Q2: Services -->
+                    <div class="q-block" id="qBlock2">
+                        <div class="q-head">
+                            <span class="q-badge">2</span>
+                            <label class="field-label">What services are you interested in? <span style="font-weight:500;color:var(--text-muted);font-size:12px;">(Select all that apply)</span></label>
+                        </div>
+                        <div class="option-list" id="serviceOptions">
+                            @foreach([
+                                'Book publishing',
+                                'Book marketing',
+                                'Social media management',
+                                'Complete publishing and marketing package',
+                                'I need professional guidance',
+                            ] as $svc)
+                                <label class="option-tile is-check">
+                                    <input type="checkbox" name="services[]" value="{{ $svc }}">
+                                    <span class="opt-check"><i class="fa-solid fa-check"></i></span>
+                                    <span>{{ $svc }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                        <div class="q-next-hint">
+                            <button type="button" class="btn-q-next" id="btnScrollToQ3">
+                                Next Question <i class="fa-solid fa-arrow-down"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Q3: Budget Readiness -->
+                    <div class="q-block" id="qBlock3">
+                        <div class="q-head">
+                            <span class="q-badge">3</span>
+                            <label class="field-label">Are you ready to invest in professional publishing or marketing services?</label>
+                        </div>
+                        <div class="option-list" id="budgetOptions">
+                            @foreach([
+                                'Yes, I have an allocated budget',
+                                'Yes, depending on the quotation',
+                                'I haven’t decided on my budget',
+                            ] as $b)
+                                <label class="option-tile">
+                                    <input type="radio" name="budget_readiness" value="{{ $b }}" data-next-q="qBlock4">
+                                    <span class="opt-check"><i class="fa-solid fa-check"></i></span>
+                                    <span>{{ $b }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <!-- Q4: Contact Details -->
+                    <div class="q-block" id="qBlock4">
+                        <div class="q-head">
+                            <span class="q-badge">4</span>
+                            <label class="field-label">Where should we send your personalized plan?</label>
+                        </div>
+                        <div class="input-grid">
+                            <div class="input-full">
+                                <input type="text" name="name" class="form-input" placeholder="Full name *" required autocomplete="name">
+                            </div>
+                            <div>
+                                <input type="email" name="email" class="form-input" placeholder="Email address *" required autocomplete="email">
+                            </div>
+                            <div>
+                                <input type="tel" name="phone" class="form-input" placeholder="Phone number *" required autocomplete="tel">
+                            </div>
+                            <div class="input-full">
+                                <input type="text" name="genre" class="form-input" placeholder="Book genre or topic (optional)">
+                            </div>
+                        </div>
+
+                        <label class="consent-row">
+                            <input type="checkbox" name="privacy_consent" value="1" required>
+                            <span>Your information will be used to contact you about your publishing requirements. Please review our <a href="{{ route('privacy-policy') }}" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+                        </label>
+
+                        <button type="submit" class="btn-red" style="width:100%;" id="btnSubmitForm">
+                            <i class="fa-solid fa-paper-plane"></i> Get My Personalized Publishing Plan
+                        </button>
+                    </div>
+                </form>
+
+                <div class="form-success" id="formSuccess">
+                    <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+                    <h3 id="successHeadline" style="margin-bottom:8px;">Request Received!</h3>
+                    <p id="successMessage" style="color:var(--text-muted); margin:0 0 20px; font-size:14.5px;"></p>
+                    <button type="button" class="btn-outline" id="btnCloseSuccess">Done</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Fullscreen 3D Book Reader Modal -->
@@ -2343,24 +2607,102 @@
                 stage.addEventListener('mouseleave', function () { stage.style.transform = ''; });
             }
 
-            /* ---- Smooth scroll CTAs ---- */
-            document.querySelectorAll('.js-scroll-cta').forEach(function (el) {
+            /* ---- Lead Modal Open / Close / Auto-open after 5s ---- */
+            var leadModal = document.getElementById('leadModal');
+            var leadModalBody = document.getElementById('leadModalBody');
+            var leadModalProgress = document.getElementById('leadModalProgress');
+            var autoOpenDone = false;
+            var formSubmitted = false;
+            var autoOpenTimer = null;
+
+            function openLeadModal(scrollTargetId) {
+                if (!leadModal) return;
+                if (autoOpenTimer) {
+                    clearTimeout(autoOpenTimer);
+                    autoOpenTimer = null;
+                }
+                autoOpenDone = true;
+                leadModal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                if (mobileCta) mobileCta.classList.remove('visible');
+
+                if (scrollTargetId) {
+                    setTimeout(function () {
+                        scrollModalTo(scrollTargetId);
+                    }, 220);
+                }
+            }
+
+            function closeLeadModal() {
+                if (!leadModal) return;
+                leadModal.classList.remove('open');
+                document.body.style.overflow = '';
+                onScroll();
+            }
+
+            function scrollModalTo(blockId) {
+                var target = document.getElementById(blockId);
+                if (!target || !leadModalBody) return;
+                document.querySelectorAll('.q-block').forEach(function (b) {
+                    b.classList.remove('q-active');
+                });
+                target.classList.add('q-active');
+                var bodyRect = leadModalBody.getBoundingClientRect();
+                var targetRect = target.getBoundingClientRect();
+                var topPos = leadModalBody.scrollTop + (targetRect.top - bodyRect.top) - 16;
+                leadModalBody.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+            }
+
+            function updateModalProgress() {
+                var done = 0;
+                if (form.querySelector('input[name="stage"]:checked')) done++;
+                if (form.querySelectorAll('input[name="services[]"]:checked').length > 0) done++;
+                if (form.querySelector('input[name="budget_readiness"]:checked')) done++;
+                if (
+                    form.querySelector('input[name="name"]').value.trim() &&
+                    form.querySelector('input[name="email"]').value.trim() &&
+                    form.querySelector('input[name="phone"]').value.trim()
+                ) done++;
+                var pct = Math.max(25, Math.min(100, done * 25));
+                if (leadModalProgress) leadModalProgress.style.width = pct + '%';
+            }
+
+            /* Auto-open modal 8 seconds after page load */
+            autoOpenTimer = setTimeout(function () {
+                if (!autoOpenDone && !formSubmitted && !modal.classList.contains('open')) {
+                    openLeadModal();
+                }
+            }, 8000);
+
+            /* Open modal on any CTA click */
+            document.querySelectorAll('.js-scroll-cta, .js-open-lead-modal').forEach(function (el) {
                 el.addEventListener('click', function (e) {
                     e.preventDefault();
-                    formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    openLeadModal();
                 });
             });
 
-            /* ---- Author journey stage click -> preselect + scroll ---- */
+            /* Close modal handlers */
+            document.getElementById('closeLeadModalBtn').addEventListener('click', closeLeadModal);
+            document.getElementById('btnCloseSuccess').addEventListener('click', closeLeadModal);
+            leadModal.addEventListener('click', function (e) {
+                if (e.target === leadModal) closeLeadModal();
+            });
+
+            /* Author journey stage click -> preselect + open modal & scroll to Q2 */
             document.querySelectorAll('.journey-card[data-stage]').forEach(function (card) {
                 card.addEventListener('click', function () {
                     var val = card.getAttribute('data-stage');
                     var input = document.querySelector('#stageOptions input[value="' + val + '"]');
                     if (input) {
                         input.checked = true;
-                        input.dispatchEvent(new Event('change'));
+                        var grp = input.closest('.option-list');
+                        grp.querySelectorAll('.option-tile').forEach(function (t) { t.classList.remove('selected'); });
+                        input.closest('.option-tile').classList.add('selected');
+                        document.getElementById('qBlock1').classList.add('q-done');
+                        updateModalProgress();
                     }
-                    formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    openLeadModal('qBlock2');
                 });
             });
 
@@ -2438,87 +2780,108 @@
 
             document.getElementById('closeReaderBtn').addEventListener('click', closeBook);
             window.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && modal.classList.contains('open')) closeBook();
+                if (e.key === 'Escape') {
+                    if (modal.classList.contains('open')) closeBook();
+                    else if (leadModal.classList.contains('open')) closeLeadModal();
+                }
             });
             window.addEventListener('message', function (e) {
                 if (e.data && e.data.action === 'closeBook') closeBook();
             });
 
-            /* ---- Option tile styling ---- */
-            document.querySelectorAll('.option-tile input').forEach(function (inp) {
-                inp.addEventListener('change', function () {
-                    var tile = inp.closest('.option-tile');
-                    if (inp.type === 'radio') {
-                        inp.closest('.option-list').querySelectorAll('.option-tile').forEach(function (t) {
-                            t.classList.remove('selected');
-                        });
-                        if (inp.checked) tile.classList.add('selected');
-                    } else {
-                        tile.classList.toggle('selected', inp.checked);
-                    }
-                    hideError();
-                });
-            });
-
-            /* ---- Two-step form ---- */
+            /* ---- Scrollable Modal Form (Auto-scroll to next question!) ---- */
             var form = document.getElementById('publishingPlanForm');
-            var s1 = document.getElementById('formStep1');
-            var s2 = document.getElementById('formStep2');
-            var p1 = document.getElementById('pillStep1');
-            var p2 = document.getElementById('pillStep2');
-            var bar = document.getElementById('formBarFill');
             var err = document.getElementById('formError');
             var ok = document.getElementById('formSuccess');
             var btnSubmit = document.getElementById('btnSubmitForm');
 
-            function showError(m) {
+            function showError(m, focusBlockId) {
                 err.textContent = m;
                 err.classList.add('show');
+                if (focusBlockId) {
+                    scrollModalTo(focusBlockId);
+                } else if (leadModalBody) {
+                    leadModalBody.scrollTo({ top: 0, behavior: 'smooth' });
+                }
             }
             function hideError() {
                 err.textContent = '';
                 err.classList.remove('show');
             }
 
-            document.getElementById('btnNextStep').addEventListener('click', function () {
-                hideError();
-                if (!form.querySelector('input[name="stage"]:checked')) {
-                    return showError('Please select your current publishing stage.');
-                }
-                if (form.querySelectorAll('input[name="services[]"]:checked').length === 0) {
-                    return showError('Please select at least one service.');
-                }
-                s1.classList.remove('active');
-                s2.classList.add('active');
-                p1.className = 'step-pill done';
-                p2.className = 'step-pill active';
-                bar.style.width = '100%';
+            /* Option tile selection + auto-scroll on radio questions */
+            var servicesTimer = null;
+            document.querySelectorAll('.option-tile input').forEach(function (inp) {
+                inp.addEventListener('change', function () {
+                    var tile = inp.closest('.option-tile');
+                    var block = inp.closest('.q-block');
+                    if (inp.type === 'radio') {
+                        inp.closest('.option-list').querySelectorAll('.option-tile').forEach(function (t) {
+                            t.classList.remove('selected');
+                        });
+                        if (inp.checked) tile.classList.add('selected');
+                        if (block) block.classList.add('q-done');
+                        hideError();
+                        updateModalProgress();
+
+                        var nextQ = inp.getAttribute('data-next-q');
+                        if (nextQ) {
+                            setTimeout(function () {
+                                scrollModalTo(nextQ);
+                            }, 280);
+                        }
+                    } else {
+                        tile.classList.toggle('selected', inp.checked);
+                        var anyChecked = block.querySelectorAll('input[type="checkbox"]:checked').length > 0;
+                        block.classList.toggle('q-done', anyChecked);
+                        hideError();
+                        updateModalProgress();
+                        if (servicesTimer) clearTimeout(servicesTimer);
+                        if (anyChecked && !form.querySelector('input[name="budget_readiness"]:checked')) {
+                            servicesTimer = setTimeout(function () {
+                                scrollModalTo('qBlock3');
+                            }, 950);
+                        }
+                    }
+                });
             });
 
-            document.getElementById('btnPrevStep').addEventListener('click', function () {
+            document.getElementById('btnScrollToQ3').addEventListener('click', function () {
+                if (servicesTimer) clearTimeout(servicesTimer);
+                if (form.querySelectorAll('input[name="services[]"]:checked').length === 0) {
+                    return showError('Please select at least one service.', 'qBlock2');
+                }
                 hideError();
-                s2.classList.remove('active');
-                s1.classList.add('active');
-                p1.className = 'step-pill active';
-                p2.className = 'step-pill';
-                bar.style.width = '50%';
+                scrollModalTo('qBlock3');
             });
+
+            form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"]').forEach(function (field) {
+                field.addEventListener('input', updateModalProgress);
+            });
+
+            updateModalProgress();
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 hideError();
 
+                if (!form.querySelector('input[name="stage"]:checked')) {
+                    return showError('Please select your current publishing stage.', 'qBlock1');
+                }
+                if (form.querySelectorAll('input[name="services[]"]:checked').length === 0) {
+                    return showError('Please select at least one service.', 'qBlock2');
+                }
                 if (!form.querySelector('input[name="budget_readiness"]:checked')) {
-                    return showError('Please select your budget readiness.');
+                    return showError('Please select your budget readiness.', 'qBlock3');
                 }
                 var name = form.querySelector('input[name="name"]').value.trim();
                 var email = form.querySelector('input[name="email"]').value.trim();
                 var phone = form.querySelector('input[name="phone"]').value.trim();
-                if (!name) return showError('Please enter your full name.');
-                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.');
-                if (!phone) return showError('Please enter your phone number.');
+                if (!name) return showError('Please enter your full name.', 'qBlock4');
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.', 'qBlock4');
+                if (!phone) return showError('Please enter your phone number.', 'qBlock4');
                 if (!form.querySelector('input[name="privacy_consent"]').checked) {
-                    return showError('Please agree to the Privacy Policy to continue.');
+                    return showError('Please agree to the Privacy Policy to continue.', 'qBlock4');
                 }
 
                 btnSubmit.disabled = true;
@@ -2550,15 +2913,16 @@
                         btnSubmit.textContent = oldText;
                         return;
                     }
+                    formSubmitted = true;
                     if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'Self-Publishing Landing Page' });
                     if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: 'self_publishing_lead' });
 
                     document.getElementById('successHeadline').textContent = r.data.headline || 'Request Received!';
                     document.getElementById('successMessage').textContent = r.data.message || 'Our team will contact you shortly.';
+                    if (leadModalProgress) leadModalProgress.style.width = '100%';
                     form.style.display = 'none';
-                    document.querySelector('.stepper').style.display = 'none';
-                    document.querySelector('.form-bar').style.display = 'none';
                     ok.classList.add('show');
+                    leadModalBody.scrollTo({ top: 0, behavior: 'smooth' });
                 })
                 .catch(function () {
                     showError('Network error. Please try again.');
